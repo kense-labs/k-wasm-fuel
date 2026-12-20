@@ -1,6 +1,6 @@
 # k-wasm-fuel
 
-K1050 · 指令额度管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1050 · 指令额度管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 指令燃料额度管理器，按扣费步长单调扣减燃料，额度不足时受控触发耗尽终止而不产生负余额。
 
@@ -11,7 +11,7 @@ WASM 指令燃料额度管理器，按扣费步长单调扣减燃料，额度不
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_fuel;`：
 
 ```sh
-k add kense-labs/k-wasm-fuel --version "^0.1.0"
+k add kense-labs/k-wasm-fuel --version "^0.1.1"
 k lock
 k audit
 ```
