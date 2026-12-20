@@ -1,7 +1,7 @@
 namespace wasm_fuel;
 
 import std;
-import .internal.core;
+import .internal.wasm_fuel_core;
 
 struct FuelMeter {
     remaining: i64  = 100,
@@ -30,6 +30,6 @@ fn charge_fuel(m: FuelMeter&, cost: i64) -> ChargeResult {
         return ChargeResult { ok: false, rc: 2, remaining: m.remaining };
     }
     m.remaining -= cost;
-    m.consumed = core::calc_consumed(m.consumed, cost);
+    m.consumed = wasm_fuel_core::calc_consumed(m.consumed, cost);
     return ChargeResult { ok: true, rc: 0, remaining: m.remaining };
 }

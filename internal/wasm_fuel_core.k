@@ -1,4 +1,4 @@
-namespace core;
+namespace wasm_fuel_core;
 
 import std;
 
