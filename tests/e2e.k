@@ -10,5 +10,7 @@ fn main() {
     let oom = wasm_fuel::charge_fuel(m, 1);
     assert(!oom.ok && oom.rc == 2 && m.trapped);
     assert(wasm_fuel::fuel_diagnostic(oom.rc) == "out of fuel trap");
+    let after_trap = wasm_fuel::charge_fuel(m, 1);
+    assert(!after_trap.ok && after_trap.rc == 1);
     print("E2E OK");
 }
