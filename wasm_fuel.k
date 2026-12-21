@@ -15,13 +15,13 @@ struct ChargeResult {
     remaining: i64  = 0,
 }
 
-fn fuel_diagnostic(rc: i64) -> const u8[:] {
+inline fn fuel_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid fuel cost or meter already trapped"; }
     return "out of fuel trap";
 }
 
-fn charge_fuel(m: FuelMeter&, cost: i64) -> ChargeResult {
+inline fn charge_fuel(m: FuelMeter&, cost: i64) -> ChargeResult {
     if m.trapped || cost <= 0 || m.remaining < 0 {
         return ChargeResult { ok: false, rc: 1, remaining: m.remaining };
     }
